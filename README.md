@@ -1,6 +1,26 @@
 # KKMobile Unity Build Exporter
 
-Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工程。游戏通过自己的导出入口调用 `ProjectExporter.Export`，传入导出目录、平台文件目录、版本及环境设置回调和资源构建回调。项目仍负责自己的 Unity 构建后处理。
+Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工程。游戏可通过自己的导出入口调用 `ProjectExporter.Export`，传入导出目录、平台文件目录、版本及环境设置回调和资源构建回调。
+
+## 导出准备
+
+- `ProjectBuildSettings.Apply` 写入 Unity 版本设置，在入口场景调用项目传入的 `TestManager` 字段更新方法，再保存场景。导出和 Inspector 共用 `BuildEnvironmentFile`，`Env.txt` 第一位是前端、第二位是后台，`0` 为 Sandbox、`1` 为 Prod。关闭版本及环境覆盖时，iOS Build 号仍从命令行写入。
+- `AssetBundlePreparation.Build` 清理旧的 AssetBundle 输出和 StreamingAssets 中的 Bundle，刷新资源库并移除未使用的 Bundle 名。项目传入原有的输出路径和 ResKit 构建方法。
+- Traffic 在版本及环境回调中生成 Excel 数据并设置 IL2CPP。两个麻将项目在资源构建后、iOS 导出前关闭 CocoaPods 静态链接。HexaSort 本地 iOS 入口共用参数及设置写入，继续使用自定义路径和原有的失败退出规则。
+
+## 构建后处理
+
+- 项目的默认顺序 `[PostProcessBuild]` 调用 `AndroidGradlePostprocessor.Process`，清理 `launcher/build` 并设置 Gradle Wrapper 8.13。ArrowOut、HexaSort 和两个麻将项目还启用通知库的 `minifyEnabled false` 修补。
+- iOS 在同一个默认顺序回调调用 `IosXcodePostprocessor.ApplyMainProjectSettings`。项目传入 Team ID、签名方式和修改链接参数的回调。手动签名还传入证书名称和描述文件名称。包处理 UnityFramework 版本、Swift 库嵌入、清理脚本和缺省的加密声明。
+- HexaSort 和 Traffic 在各自的 `[PostProcessBuild(80)]` 调用 `IosXcodePostprocessor.ApplyFrameworkVersionAndPlist`，继续设置 UnityFramework 版本、深色界面及布尔型加密声明。Traffic 另外传入原相机用途说明。
+
+## 导出结果清单
+
+标准 `ProjectExporter.Export` 入口支持成对传入 `-exportManifest <绝对文件路径>` 和 `-exportManifestId <本次导出 ID>`。调用方须先建立清单所在目录，每次导出使用新文件路径和 ID。Unity 在成功完成导出、项目回调及平台文件复制后，读取生成工程的版本及 `Env.txt`，再写入 `unity-export.json`。清单中的 `exportPath` 相对于 Unity 工程根目录。省略两个参数时沿用原导出行为。
+
+## 引用包
+
+本地联调时，项目可以在 `Packages/manifest.json` 中使用从 `Packages/` 指向 UPM 源码目录的 `file:` 相对路径。[Unity Package Manager 文档](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-localpath.html)
 
 游戏仓库可以在 `Packages/manifest.json` 中使用 HTTPS 或 SSH Git URL，通过 `#<提交 SHA>` 或 `#<Git 标签>` 指定包版本。将 Unity 生成的 `packages-lock.json` 与清单一同提交。
 

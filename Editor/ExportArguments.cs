@@ -9,8 +9,10 @@ namespace KKMobile.UnityBuildExporter
         public bool OverrideVersionAndEnvironment { get; private set; } = true;
         public bool IsProduction { get; private set; } = true;
         public bool IsProductionBackend { get; private set; } = true;
+        internal string ExportManifestPath { get; private set; }
+        internal string ExportManifestId { get; private set; }
 
-        internal static ExportArguments ReadCommandLine()
+        public static ExportArguments ReadCommandLine()
         {
             var settings = new ExportArguments();
             string versionCode = "0";
@@ -39,7 +41,30 @@ namespace KKMobile.UnityBuildExporter
             }
 
             settings.VersionCode = int.Parse(versionCode);
+            settings.ExportManifestPath = ReadManifestArgument(args, "-exportManifest");
+            settings.ExportManifestId = ReadManifestArgument(args, "-exportManifestId");
+            if ((settings.ExportManifestPath == null) != (settings.ExportManifestId == null))
+            {
+                throw new ArgumentException("-exportManifest and -exportManifestId must be supplied together.");
+            }
+
             return settings;
+        }
+
+        private static string ReadManifestArgument(string[] args, string name)
+        {
+            int index = Array.LastIndexOf(args, name);
+            if (index < 0)
+            {
+                return null;
+            }
+
+            if (index + 1 == args.Length || string.IsNullOrWhiteSpace(args[index + 1]) || args[index + 1][0] == '-')
+            {
+                throw new ArgumentException($"Missing value for {name}.");
+            }
+
+            return args[index + 1];
         }
     }
 }
