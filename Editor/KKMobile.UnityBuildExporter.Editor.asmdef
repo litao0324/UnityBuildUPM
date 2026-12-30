@@ -1,0 +1,7 @@
+{
+  "name": "KKMobile.UnityBuildExporter.Editor",
+  "rootNamespace": "KKMobile.UnityBuildExporter",
+  "includePlatforms": [
+    "Editor"
+  ]
+}
