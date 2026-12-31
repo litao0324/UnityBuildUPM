@@ -22,9 +22,9 @@ Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工
 
 本地联调时，项目可以在 `Packages/manifest.json` 中使用从 `Packages/` 指向 UPM 源码目录的 `file:` 相对路径。[Unity Package Manager 文档](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-localpath.html)
 
-游戏仓库可以在 `Packages/manifest.json` 中使用 HTTPS 或 SSH Git URL，通过 `#<提交 SHA>` 或 `#<Git 标签>` 指定包版本。将 Unity 生成的 `packages-lock.json` 与清单一同提交。
+游戏仓库在 `Packages/manifest.json` 中通过 Git 标签选定发布版本，例如 `https://github.com/litao0324/UnityBuildUPM.git#v0.1.0`。也可使用相同标签的 SSH URL。
 
-例如，`https://github.com/litao0324/UnityBuildUPM.git#1dd76c1cb60139f1728239650e73648035058ecf` 使用 HTTPS 并固定到指定提交。
+发布新版时更新 `package.json` 的版本并创建对应的新标签。项目升级只需将 URL 后的标签换为目标版本，再由 Unity 刷新 `packages-lock.json`。将清单和锁文件一同提交，锁文件中的 `hash` 记录标签实际解析到的提交。已发布的标签应固定在发布时的提交。
 
 使用私有仓库时，开发机和 Jenkins 节点上运行 Unity 的账号均需具备仓库的读取权限。HTTPS 使用预先配置的 Git 凭据，SSH 使用有权限的密钥。
 

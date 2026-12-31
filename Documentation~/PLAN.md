@@ -1,10 +1,10 @@
 # Unity 构建导出器两阶段实施计划
 
-首批接入 **ArrowOut 和 HexaSort 的 Android、iOS**。第一阶段只抽离 Unity 导出代码，用现有 Jenkins 管线证明行为一致。第二阶段再让 Jenkins 读取 Unity 的结构化导出结果。两阶段独立提交、验收和回滚。
+首批 Jenkins 隔离验收覆盖 **ArrowOut 和 HexaSort 的 Android、iOS**。第一阶段抽离 Unity 导出代码，用现有 Jenkins 管线证明行为一致。第二阶段让 Jenkins 读取 Unity 的结构化导出结果。两阶段独立提交、验收和回滚。Traffic、Mahjong 和 Mahjong Match 也已在项目测试分支接入 UPM。
 
 ## 第一阶段 · 抽离 UPM 包，沿用现有管线
 
-- 先将导出器抽离到独立 Git 仓库 `UnityBuildExporter`，包名为 `com.kkmobile.unity-build-exporter`，首版面向 Unity `2022.3.62f2`。ArrowOut 和 HexaSort 的本地候选分支在 `Packages/manifest.json` 中固定同一个本地 Git 包提交，并提交 Unity 生成的 `packages-lock.json`。用全新 Unity 工程和 Jenkins 隔离作业验证本地包拉取。包源码已同步到本仓库。[仓库说明](../README.md)列出了 HTTPS 和 SSH 引用方式，其他开发机的无缓存拉取另行验收。
+- 导出器位于 `UnityBuildUPM` 仓库，包名为 `com.kkmobile.unity-build-exporter`，首版面向 Unity `2022.3.62f2`。接入项目在 `Packages/manifest.json` 中固定 Git 发布标签，`packages-lock.json` 固定该标签解析出的提交。[仓库说明](../README.md)列出了 HTTPS 和 SSH 引用方式。
 - 共享 Editor 包负责命令行参数解析、构造 `BuildPlayerOptions`、调用 Unity 导出 API、复制平台文件。游戏仓库通过适配器接入各自的版本与环境规则、AssetBundle 构建，以及 Gradle 和 Xcode 后处理。现有 `[PostProcessBuild]` 的执行时机和顺序沿用原实现。
 - 先接 ArrowOut，验收后接 HexaSort。继续使用 `BuildExportor.ExportAndroid`、`BuildExportor.ExportIos`、原命令行参数、导出路径、版本文件和 `Env.txt` 格式。HexaSort 同时保留 `ExportIosLocal` 和自定义导出路径。各游戏按平台基线在本地仓库建立候选分支，Jenkins 用测试入口明确配置的仓库地址直接检出候选分支。打包逻辑和 `@isolated` 工作区沿用 `unity-ci@v0.6.0-test.12`。[现有隔离验收基线](https://github.com/litao0324/UnityBuildJenkins/blob/507bf695ad2f218d71a3d342510db86935bca3b4/docs/compatibility-acceptance.md#L148)
 
@@ -60,9 +60,9 @@ Jenkins 本地验收配置提交 `f2104e55d9f3e1b65b93e33b7a8ba3124c420d2e` 基�
 
 第一阶段本地验收通过。HexaSort 的两个通过记录都从测试配置声明的仓库地址直接检出各自的候选分支。四个隔离工作区的 Git 配置已检查，Jenkins 正式和测试作业配置均与验收前的快照一致。
 
-### 远端测试分支与本地清理
+### 第一阶段的远端测试记录
 
-ArrowOut 的 `JenkinsBuild_Test` 指向 `44839ab4`，HexaSort 的同名分支指向 `3a1668b45`。Jenkins 测试作业从各原有 GitHub 地址直接检出 `origin/JenkinsBuild_Test`，沿用现有 Jenkinsfile。两个分支仍通过构建节点的本地 UPM Git 仓库固定 UPM 提交 `1dd76c1`，该仓库作为 Jenkins 的构建依赖保留。
+当时 ArrowOut 的 `JenkinsBuild_Test` 指向 `44839ab4`，HexaSort 指向 `3a1668b45`。Jenkins 直接从项目的 GitHub 仓库检出测试分支。两个历史提交通过构建节点的本地 Git 仓库引用 UPM `1dd76c1`。
 
 已清理本次工作的本地候选副本、测试工作区中的旧候选引用和包探测缓存，保留本地 UPM 源码及既有验收记录。HexaSort 远端测试分支基于当前 `CI_MASTER`，仍缺少 `Assets/StreamingAssets/iOS/ad_sdk_config.json`。iOS 的第一阶段通过记录来自此前的 iOS 候选分支。
 
@@ -73,3 +73,9 @@ ArrowOut 的 `JenkinsBuild_Test` 指向 `44839ab4`，HexaSort 的同名分支指
 | HexaSort Android（`HexaSort_Test` #10） | 通过。APK 和 AAB 均为 `1.5.7 (1574)`，签名已核验。 |
 
 三个作业均有直接从项目 GitHub 仓库检出 `JenkinsBuild_Test` 的记录，使用隔离打包模式，并归档了产物。
+
+### 当前测试入口
+
+- 五个项目的 `JenkinsBuild_Test` 统一使用 Git 发布标签 `v0.1.0`。该版本包含共享构建准备、两位 `Env.txt` 和导出清单。发布及项目升级方式见[仓库说明](../README.md#引用包)。
+- ArrowOut 与 HexaSort 的清单验收在 Jenkins 隔离作业上选择 `origin/JenkinsBuild_Test`。验收记录应包含使用的共享库标签、项目提交、UPM 锁定的提交以及 Jenkins 构建编号。
+- HexaSort 当前测试分支的 iOS 验收仍需要项目提供适用于当前 OxSDK 的 `Assets/StreamingAssets/iOS/ad_sdk_config.json`。Mahjong 的实际 Editor 为 `6000.3.30f1`，需按该版本验证项目依赖解析。Jenkins 节点和第二台开发机的无缓存拉包也需单独留存结果。
