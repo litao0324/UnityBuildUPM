@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3254" viewBox="0 0 1600 3254" role="img" aria-labelledby="title description">
-  <title id="title">ArrowOut 构建时序图</title>
-  <desc id="description">Jenkins 按 profile 选择执行方式，Unity 调用 ArrowOut 和 UPM 导出工程。启用清单时需校验通过才能打包。Android 使用 Gradle，iOS 默认使用项目脚本，另可选共享打包。正式作业按配置交付，隔离测试仅归档或模拟交付。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2965" viewBox="0 0 1600 2965" role="img" aria-labelledby="title description">
+  <title id="title">Unity 通用构建时序图</title>
+  <desc id="description">Jenkins 按 profile 选择执行方式，Unity 调用游戏项目的入口，由 UPM 执行导出并回调项目代码。启用清单时需校验通过才能打包。Android 使用 Gradle，iOS 默认使用项目脚本，另可选共享打包。正式作业按配置交付，隔离测试仅归档或模拟交付。</desc>
   <style>
     text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
     .message { paint-order: stroke; stroke: #f7f9fc; stroke-width: 7; stroke-linejoin: round; }
   </style>
   <rect width="100%" height="100%" fill="#f7f9fc"/>
   <g id="lifelines" stroke-dasharray="6 6" stroke-width="1.8" stroke-opacity=".3">
-    <path d="M 180 188 V 2983" stroke="#204fa5"/>
-    <path d="M 490 188 V 2983" stroke="#67449e"/>
-    <path d="M 800 188 V 2983" stroke="#087562"/>
-    <path d="M 1110 188 V 2983" stroke="#944c09"/>
-    <path d="M 1420 188 V 2983" stroke="#405c73"/>
+    <path d="M 180 188 V 2694" stroke="#204fa5"/>
+    <path d="M 490 188 V 2694" stroke="#67449e"/>
+    <path d="M 800 188 V 2694" stroke="#087562"/>
+    <path d="M 1110 188 V 2694" stroke="#944c09"/>
+    <path d="M 1420 188 V 2694" stroke="#405c73"/>
   </g>
 
   <g id="header" transform="translate(0 0)">
-    <text x="38" y="53" font-size="48" fill="#17283e" font-weight="800" text-anchor="start">ArrowOut 构建时序图</text>
-    <text x="40" y="97" font-size="23" fill="#485e77" font-weight="500" text-anchor="start">从 Jenkins 选择构建配置，到 Unity 导出、原生打包与交付</text>
+    <text x="38" y="53" font-size="48" fill="#17283e" font-weight="800" text-anchor="start">Unity 通用构建时序图</text>
+    <text x="40" y="97" font-size="23" fill="#485e77" font-weight="500" text-anchor="start">Jenkins 与 UnityBuildUPM 协作完成 Android 和 iOS 构建</text>
     <path d="M 1164 82 H 1216" fill="none" stroke="#485e77" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 1226 82 l -12 -6.5 v 13 Z" fill="#485e77"/>
     <text x="1241" y="89" font-size="20" fill="#485e77" font-weight="600" text-anchor="start">调用</text>
@@ -30,8 +30,8 @@
     <text x="490" y="147" font-size="26" fill="#67449e" font-weight="700" text-anchor="middle">Unity Editor</text>
     <text x="490" y="175" font-size="18" fill="#485e77" font-weight="500" text-anchor="middle">执行入口与回调</text>
     <rect x="656" y="116" width="288" height="72" rx="10" fill="#e2f3ee"/>
-    <text x="800" y="147" font-size="26" fill="#087562" font-weight="700" text-anchor="middle">ArrowOut 项目代码</text>
-    <text x="800" y="175" font-size="18" fill="#485e77" font-weight="500" text-anchor="middle">BuildExportor、ResKit、脚本</text>
+    <text x="800" y="147" font-size="26" fill="#087562" font-weight="700" text-anchor="middle">游戏项目</text>
+    <text x="800" y="175" font-size="18" fill="#485e77" font-weight="500" text-anchor="middle">导出入口、回调与脚本</text>
     <rect x="966" y="116" width="288" height="72" rx="10" fill="#fcf0df"/>
     <text x="1110" y="147" font-size="26" fill="#944c09" font-weight="700" text-anchor="middle">UnityBuildUPM</text>
     <text x="1110" y="175" font-size="18" fill="#485e77" font-weight="500" text-anchor="middle">共享导出与工程后处理</text>
@@ -47,19 +47,19 @@
     <text x="1540" y="32" font-size="20" fill="#d5e3f4" font-weight="500" text-anchor="end">Jenkinsfile  →  unityCompatibility(job, profile)</text>
     <rect x="36" y="62" width="1528" height="45" rx="6" fill="#e8effd"/>
     <text x="54" y="92" font-size="21" fill="#204fa5" font-weight="700" text-anchor="start">Jenkins 读取项目 YAML</text>
-    <text x="348" y="92" font-size="21" fill="#17283e" font-weight="500" text-anchor="start">按 profile 选择正式或隔离构建，检出游戏分支。隔离作业使用 @isolated 工作区。</text>
+    <text x="348" y="92" font-size="21" fill="#17283e" font-weight="500" text-anchor="start">按 job 加载项目配置，按 profile 选择执行方式，再检出游戏源码。隔离构建使用 @isolated 工作区。</text>
     <rect x="36" y="113" width="1528" height="45" rx="6" fill="#fcf0df"/>
-    <text x="54" y="143" font-size="21" fill="#944c09" font-weight="700" text-anchor="start">启用导出清单的条件</text>
-    <text x="348" y="143" font-size="21" fill="#17283e" font-weight="500" text-anchor="start">隔离构建选择 JenkinsBuild_Test 分支，或在隔离入口指定 metadata: 'manifest'。</text>
+    <text x="54" y="143" font-size="21" fill="#944c09" font-weight="700" text-anchor="start">导出清单</text>
+    <text x="348" y="143" font-size="21" fill="#17283e" font-weight="500" text-anchor="start">项目可配置 unity.metadata 为 manifest。隔离构建选择 JenkinsBuild_Test 分支或指定清单模式时也会启用。</text>
     <rect x="47" y="171" width="620" height="36" rx="8" fill="#e8effd"/>
     <text x="357" y="196" font-size="20" fill="#204fa5" font-weight="600" text-anchor="middle">清单模式额外传入 -exportManifest 和 -exportManifestId</text>
     <text x="335" y="240" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">传入 -executeMethod、平台、版本和环境</text>
     <path d="M 184 254 H 476" fill="none" stroke="#204fa5" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 486 254 l -12 -6.5 v 13 Z" fill="#204fa5"/>
-    <text x="645" y="295" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">BuildExportor.ExportAndroid() 或 ExportIos()</text>
+    <text x="645" y="295" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">调用项目配置的导出入口（unity.method）</text>
     <path d="M 494 309 H 786" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 796 309 l -12 -6.5 v 13 Z" fill="#67449e"/>
-    <text x="955" y="350" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">ProjectExporter.Export(...) 接收平台路径和项目回调</text>
+    <text x="955" y="350" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">ProjectExporter.Export(...) 接收目标平台、路径和回调</text>
     <path d="M 804 364 H 1096" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 1106 364 l -12 -6.5 v 13 Z" fill="#087562"/>
   </g>
@@ -71,84 +71,67 @@
     <text x="1540" y="32" font-size="20" fill="#d5e3f4" font-weight="500" text-anchor="end">iOS 构建号始终取自 Jenkins BUILD_ID</text>
     <rect x="912" y="63" width="396" height="36" rx="8" fill="#fcf0df"/>
     <text x="1110" y="88" font-size="20" fill="#944c09" font-weight="600" text-anchor="middle">解析命令行参数，按需检查清单路径</text>
-    <text x="955" y="132" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">调用 ApplyExportSettings</text>
+    <text x="955" y="132" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">applySettings(arguments) 应用项目构建设置</text>
     <path d="M 1106 146 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 804 146 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <text x="955" y="187" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">ProjectBuildSettings.Apply&lt;TestManager&gt;(...)</text>
-    <path d="M 804 201 H 1096" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 1106 201 l -12 -6.5 v 13 Z" fill="#087562"/>
-    <text x="955" y="242" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">开启覆盖且找到 TestManager 时，回调写入环境</text>
-    <path d="M 1106 256 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 804 256 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <text x="800" y="297" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">更新环境后保存入口场景，再写入 Env.txt</text>
-    <path d="M 1106 311 H 504" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 494 311 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <text x="800" y="352" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">SwitchActiveBuildTarget(...) 切换平台</text>
-    <path d="M 1106 366 H 504" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 494 366 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <text x="955" y="407" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">调用 BuildAssetBundleOn</text>
-    <path d="M 1106 421 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 804 421 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <text x="955" y="462" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">AssetBundlePreparation.Build(...) 清理旧资源</text>
-    <path d="M 804 476 H 1096" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 1106 476 l -12 -6.5 v 13 Z" fill="#087562"/>
-    <text x="955" y="517" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">调用项目的 QFramework ResKit 构建资源</text>
-    <path d="M 1106 531 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 804 531 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <text x="955" y="572" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">仅 iOS 调用 PrepareIosExport，设置 CocoaPods 链接方式</text>
-    <path d="M 1106 586 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 804 586 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <text x="800" y="627" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">BuildPipeline.BuildPlayer(...)</text>
-    <path d="M 1106 641 H 504" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 494 641 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <rect x="36" y="660" width="1528" height="38" rx="6" fill="#e2f3ee"/>
-    <text x="54" y="686" font-size="22" fill="#087562" font-weight="700" text-anchor="start">Android</text>
-    <text x="256" y="686" font-size="21" fill="#087562" font-weight="600" text-anchor="start">导出 proj.android</text>
-    <text x="645" y="732" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">OnPostGenerateGradleAndroidProject</text>
-    <path d="M 494 746 H 786" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 796 746 l -12 -6.5 v 13 Z" fill="#67449e"/>
-    <rect x="600" y="766" width="400" height="36" rx="8" fill="#e2f3ee"/>
-    <text x="800" y="791" font-size="20" fill="#087562" font-weight="600" text-anchor="middle">复制启动主题，关闭 Unity 静态启动图</text>
-    <text x="645" y="835" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">OnPostProcessBuild</text>
-    <path d="M 494 849 H 786" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 796 849 l -12 -6.5 v 13 Z" fill="#67449e"/>
-    <text x="955" y="890" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">AndroidGradlePostprocessor.Process(...)</text>
-    <path d="M 804 904 H 1096" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 1106 904 l -12 -6.5 v 13 Z" fill="#087562"/>
-    <rect x="36" y="923" width="1528" height="38" rx="6" fill="#f0ebfa"/>
-    <text x="54" y="949" font-size="22" fill="#67449e" font-weight="700" text-anchor="start">iOS</text>
-    <text x="256" y="949" font-size="21" fill="#67449e" font-weight="600" text-anchor="start">导出 proj.ios</text>
-    <text x="645" y="995" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">OnPostProcessBuild</text>
-    <path d="M 494 1009 H 786" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 796 1009 l -12 -6.5 v 13 Z" fill="#67449e"/>
-    <text x="955" y="1050" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">ApplyMainProjectSettings(...) 应用签名和链接配置</text>
-    <path d="M 804 1064 H 1096" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 1106 1064 l -12 -6.5 v 13 Z" fill="#087562"/>
-    <text x="645" y="1105" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">执行推送扩展等 iOS 后处理回调</text>
-    <path d="M 494 1119 H 786" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round"/>
-    <path d="M 796 1119 l -12 -6.5 v 13 Z" fill="#67449e"/>
-    <rect x="36" y="1138" width="1528" height="38" rx="6" fill="#e8eff4"/>
-    <text x="54" y="1164" font-size="22" fill="#405c73" font-weight="700" text-anchor="start">两端共用</text>
-    <text x="256" y="1164" font-size="21" fill="#405c73" font-weight="600" text-anchor="start">处理构建结果并返回 Jenkins</text>
-    <text x="800" y="1210" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">返回 BuildReport</text>
-    <path d="M 494 1224 H 1096" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
-    <path d="M 1106 1224 l -12 -6.5 v 13 Z" fill="#67449e"/>
-    <rect x="911" y="1244" width="398" height="36" rx="8" fill="#fcf0df"/>
-    <text x="1110" y="1269" font-size="20" fill="#944c09" font-weight="600" text-anchor="middle">按入口规则检查结果，复制平台文件</text>
-    <rect x="772" y="1292" width="644" height="36" rx="8" fill="#fcf0df"/>
-    <text x="1094" y="1317" font-size="20" fill="#944c09" font-weight="600" text-anchor="middle">启用清单时，读取工程版本和 Env.txt，写入 unity-export.json</text>
-    <text x="955" y="1361" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">导出方法返回</text>
-    <path d="M 1106 1375 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
-    <path d="M 804 1375 l 12 -6.5 v 13 Z" fill="#944c09"/>
-    <text x="645" y="1416" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">executeMethod 执行结束</text>
-    <path d="M 796 1430 H 504" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
-    <path d="M 494 1430 l 12 -6.5 v 13 Z" fill="#087562"/>
-    <text x="335" y="1471" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">Unity 进程退出</text>
-    <path d="M 486 1485 H 194" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
-    <path d="M 184 1485 l 12 -6.5 v 13 Z" fill="#67449e"/>
+    <rect x="593" y="166" width="414" height="36" rx="8" fill="#e2f3ee"/>
+    <text x="800" y="191" font-size="20" fill="#087562" font-weight="600" text-anchor="middle">按项目需要配置版本、环境和额外数据</text>
+    <text x="800" y="235" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">SwitchActiveBuildTarget(...) 切换目标平台</text>
+    <path d="M 1106 249 H 504" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M 494 249 l 12 -6.5 v 13 Z" fill="#944c09"/>
+    <text x="955" y="290" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">buildAssetBundles(target) 构建目标平台资源</text>
+    <path d="M 1106 304 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M 804 304 l 12 -6.5 v 13 Z" fill="#944c09"/>
+    <rect x="548" y="324" width="504" height="36" rx="8" fill="#e2f3ee"/>
+    <text x="800" y="349" font-size="20" fill="#087562" font-weight="600" text-anchor="middle">项目选择资源构建工具，可复用 UPM 的清理逻辑</text>
+    <text x="955" y="393" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">可选回调 preparePlayer()，执行导出前的项目处理</text>
+    <path d="M 1106 407 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M 804 407 l 12 -6.5 v 13 Z" fill="#944c09"/>
+    <text x="800" y="448" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">BuildPipeline.BuildPlayer(...) 导出原生工程</text>
+    <path d="M 1106 462 H 504" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M 494 462 l 12 -6.5 v 13 Z" fill="#944c09"/>
+    <rect x="36" y="481" width="1528" height="38" rx="6" fill="#e2f3ee"/>
+    <text x="54" y="507" font-size="22" fill="#087562" font-weight="700" text-anchor="start">Android</text>
+    <text x="256" y="507" font-size="21" fill="#087562" font-weight="600" text-anchor="start">导出 Gradle 工程，当前管线使用 proj.android</text>
+    <text x="645" y="553" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">触发项目注册的 Android 后处理回调</text>
+    <path d="M 494 567 H 786" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M 796 567 l -12 -6.5 v 13 Z" fill="#67449e"/>
+    <text x="955" y="608" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">按需调用 AndroidGradlePostprocessor.Process(...)</text>
+    <path d="M 804 622 H 1096" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M 1106 622 l -12 -6.5 v 13 Z" fill="#087562"/>
+    <rect x="36" y="641" width="1528" height="38" rx="6" fill="#f0ebfa"/>
+    <text x="54" y="667" font-size="22" fill="#67449e" font-weight="700" text-anchor="start">iOS</text>
+    <text x="256" y="667" font-size="21" fill="#67449e" font-weight="600" text-anchor="start">导出 Xcode 工程，路径由作业配置指定</text>
+    <text x="645" y="713" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">触发项目注册的 iOS 后处理回调</text>
+    <path d="M 494 727 H 786" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M 796 727 l -12 -6.5 v 13 Z" fill="#67449e"/>
+    <text x="955" y="768" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">按需调用 ApplyMainProjectSettings(...) 配置签名和链接</text>
+    <path d="M 804 782 H 1096" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M 1106 782 l -12 -6.5 v 13 Z" fill="#087562"/>
+    <rect x="563" y="802" width="474" height="36" rx="8" fill="#e2f3ee"/>
+    <text x="800" y="827" font-size="20" fill="#087562" font-weight="600" text-anchor="middle">项目可追加扩展目标、框架和 Info.plist 处理</text>
+    <rect x="36" y="849" width="1528" height="38" rx="6" fill="#e8eff4"/>
+    <text x="54" y="875" font-size="22" fill="#405c73" font-weight="700" text-anchor="start">两端共用</text>
+    <text x="256" y="875" font-size="21" fill="#405c73" font-weight="600" text-anchor="start">处理构建结果并返回 Jenkins</text>
+    <text x="800" y="921" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">返回 BuildReport</text>
+    <path d="M 494 935 H 1096" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
+    <path d="M 1106 935 l -12 -6.5 v 13 Z" fill="#67449e"/>
+    <rect x="911" y="955" width="398" height="36" rx="8" fill="#fcf0df"/>
+    <text x="1110" y="980" font-size="20" fill="#944c09" font-weight="600" text-anchor="middle">按入口规则检查结果，复制平台文件</text>
+    <rect x="772" y="1003" width="644" height="36" rx="8" fill="#fcf0df"/>
+    <text x="1094" y="1028" font-size="20" fill="#944c09" font-weight="600" text-anchor="middle">启用清单时，读取工程版本和 Env.txt，写入 unity-export.json</text>
+    <text x="955" y="1072" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">导出方法返回</text>
+    <path d="M 1106 1086 H 814" fill="none" stroke="#944c09" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
+    <path d="M 804 1086 l 12 -6.5 v 13 Z" fill="#944c09"/>
+    <text x="645" y="1127" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">executeMethod 执行结束</text>
+    <path d="M 796 1141 H 504" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
+    <path d="M 494 1141 l 12 -6.5 v 13 Z" fill="#087562"/>
+    <text x="335" y="1182" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">Unity 进程退出</text>
+    <path d="M 486 1196 H 194" fill="none" stroke="#67449e" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
+    <path d="M 184 1196 l 12 -6.5 v 13 Z" fill="#67449e"/>
   </g>
 
-  <g id="metadata" transform="translate(0 2103)">
+  <g id="metadata" transform="translate(0 1814)">
     <rect x="36" y="0" width="1528" height="48" rx="8" fill="#17283e"/>
     <text x="54" y="33" font-size="25" fill="#b8d0f0" font-weight="700" text-anchor="start">03</text>
     <text x="114" y="33" font-size="25" fill="#ffffff" font-weight="700" text-anchor="start">Jenkins 读取并校验构建信息</text>
@@ -164,7 +147,7 @@
     <text x="348" y="194" font-size="21" fill="#17283e" font-weight="500" text-anchor="start">从 build.gradle 或 Info.plist 读取版本，从 Env.txt 读取前端和后台环境。</text>
   </g>
 
-  <g id="packaging" transform="translate(0 2330)">
+  <g id="packaging" transform="translate(0 2041)">
     <rect x="36" y="0" width="1528" height="48" rx="8" fill="#17283e"/>
     <text x="54" y="33" font-size="25" fill="#b8d0f0" font-weight="700" text-anchor="start">04</text>
     <text x="114" y="33" font-size="25" fill="#ffffff" font-weight="700" text-anchor="start">生成安装包</text>
@@ -181,16 +164,16 @@
     <rect x="36" y="222" width="1528" height="38" rx="6" fill="#f0ebfa"/>
     <text x="54" y="248" font-size="22" fill="#67449e" font-weight="700" text-anchor="start">iOS</text>
     <text x="256" y="248" font-size="21" fill="#67449e" font-weight="600" text-anchor="start">按 buildEngine 选择下方两条路径之一</text>
-    <text x="800" y="294" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">在 proj.ios 中执行 pod install，隔离构建随后禁用符号上传</text>
+    <text x="800" y="294" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">在导出的 Xcode 工程中执行 pod install，隔离构建随后禁用符号上传</text>
     <path d="M 184 308 H 1406" fill="none" stroke="#204fa5" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 1416 308 l -12 -6.5 v 13 Z" fill="#204fa5"/>
     <rect x="36" y="327" width="1528" height="38" rx="6" fill="#e8eff4"/>
     <text x="54" y="353" font-size="22" fill="#405c73" font-weight="700" text-anchor="start">默认 · legacy</text>
     <text x="256" y="353" font-size="21" fill="#405c73" font-weight="600" text-anchor="start">使用项目打包脚本</text>
-    <text x="490" y="399" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">运行 AutoBuild.sh，传入版本、构建号和模式</text>
+    <text x="490" y="399" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">按项目配置的阶段调用打包脚本，传入版本、构建号和模式</text>
     <path d="M 184 413 H 786" fill="none" stroke="#204fa5" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 796 413 l -12 -6.5 v 13 Z" fill="#204fa5"/>
-    <text x="1110" y="454" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">执行一次 Xcode archive，再按模式导出 IPA</text>
+    <text x="1110" y="454" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">由项目脚本决定 Xcode 归档次数和 IPA 导出顺序</text>
     <path d="M 804 468 H 1406" fill="none" stroke="#087562" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 1416 468 l -12 -6.5 v 13 Z" fill="#087562"/>
     <rect x="36" y="487" width="1528" height="38" rx="6" fill="#e8eff4"/>
@@ -199,19 +182,19 @@
     <text x="800" y="559" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">运行 build-ios.sh，归档一次，按模式导出并校验 IPA</text>
     <path d="M 184 573 H 1406" fill="none" stroke="#204fa5" stroke-width="2.7" stroke-linecap="round"/>
     <path d="M 1416 573 l -12 -6.5 v 13 Z" fill="#204fa5"/>
-    <text x="800" y="614" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">两种方式均生成 Ad Hoc IPA，开启 BUILD_APPSTORE 时另生成 App Store IPA</text>
+    <text x="800" y="614" font-size="22" fill="#17283e" font-weight="600" text-anchor="middle" class="message">生成 Ad Hoc IPA。仅在 profile 允许且 BUILD_APPSTORE 开启时另生成 App Store IPA</text>
     <path d="M 1416 628 H 194" fill="none" stroke="#405c73" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="7 6"/>
     <path d="M 184 628 l 12 -6.5 v 13 Z" fill="#405c73"/>
   </g>
 
-  <g id="delivery" transform="translate(0 2983)">
+  <g id="delivery" transform="translate(0 2694)">
     <rect x="36" y="0" width="1528" height="48" rx="8" fill="#17283e"/>
     <text x="54" y="33" font-size="25" fill="#b8d0f0" font-weight="700" text-anchor="start">05</text>
     <text x="114" y="33" font-size="25" fill="#ffffff" font-weight="700" text-anchor="start">按 profile 归档与交付</text>
     <text x="1540" y="32" font-size="20" fill="#d5e3f4" font-weight="500" text-anchor="end">隔离构建不向外部发送安装包或通知</text>
     <rect x="36" y="62" width="1528" height="45" rx="6" fill="#e8effd"/>
     <text x="54" y="92" font-size="21" fill="#204fa5" font-weight="700" text-anchor="start">正式构建 · live</text>
-    <text x="348" y="92" font-size="21" fill="#17283e" font-weight="500" text-anchor="start">按项目配置归档、分发和通知。ArrowOut 通过 FileTool 分发，有 App Store IPA 时提交 TestFlight。</text>
+    <text x="348" y="92" font-size="21" fill="#17283e" font-weight="500" text-anchor="start">按 profile 和项目配置决定是否归档、通知及分发。可用渠道包括 FileTool、NAS 和 TestFlight。</text>
     <rect x="36" y="113" width="1528" height="45" rx="6" fill="#e2f3ee"/>
     <text x="54" y="143" font-size="21" fill="#087562" font-weight="700" text-anchor="start">日常验包 · skip</text>
     <text x="348" y="143" font-size="21" fill="#17283e" font-weight="500" text-anchor="start">归档安装包，跳过分发和通知。</text>

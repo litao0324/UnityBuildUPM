@@ -2,7 +2,7 @@
 
 Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工程。游戏可通过自己的导出入口调用 `ProjectExporter.Export`，传入导出目录、平台文件目录、版本及环境设置回调和资源构建回调。
 
-查看 [ArrowOut 构建时序图](#arrowout-构建时序图)，了解 Jenkins 如何调用导出器、校验导出结果并生成安装包。
+查看 [Unity 通用构建时序图](#unity-通用构建时序图)，了解 Jenkins、游戏项目和 UPM 如何协作完成 Android 与 iOS 构建。
 
 ## 导出准备
 
@@ -32,12 +32,20 @@ Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工
 
 两阶段实施方案、验收记录和回滚步骤见[计划书](Documentation~/PLAN.md)。
 
-## ArrowOut 构建时序图
+## Unity 通用构建时序图
 
-图中以 UPM `v0.1.0` 和 [Jenkins 共享库 `9860628`](https://github.com/litao0324/UnityBuildJenkins/tree/98606286df0c6dac9304a4341ef2e5f8a35f67e5) 为例。隔离构建选择 `JenkinsBuild_Test` 分支或显式指定 `metadata: 'manifest'` 时，Jenkins 会校验本次导出的 `unity-export.json`。清单缺失或校验失败会终止构建。只有未启用清单时，Jenkins 才直接读取导出工程和 `Env.txt`。
+下图适用于通过 [Jenkins 共享库 `9860628`](https://github.com/litao0324/UnityBuildJenkins/tree/98606286df0c6dac9304a4341ef2e5f8a35f67e5) 调用 UPM `v0.1.0` 标准导出入口的项目。每次构建只执行目标平台对应的流程。
 
-iOS 默认运行项目的 `AutoBuild.sh`，也可在隔离构建中选择共享脚本 `build-ios.sh`。图中列出了两条路径及不同 profile 的归档和交付行为。
+| 参与方 | 共用流程 | 项目可配置的部分 |
+| --- | --- | --- |
+| Jenkins | 检出源码、启动 Unity、读取构建信息、调用原生工具 | 作业配置、源码分支、执行方式、归档及交付渠道 |
+| 游戏项目 | 从 `unity.method` 指定的入口调用 `ProjectExporter.Export` | 实现 `applySettings` 和 `buildAssetBundles`，按需传入 `preparePlayer` 并注册平台后处理回调 |
+| UPM | 解析参数、按顺序调用项目回调、切换平台、导出工程并按需写入清单 | 由项目传入目标平台、导出路径和平台文件目录，导出路径须与作业配置一致 |
 
-[查看高清 PNG](Documentation~/ArrowOut-构建时序图.png) · [编辑用 SVG 源文件](Documentation~/ArrowOut-构建时序图.svg)
+**导出清单**由项目 YAML 中的 `unity.metadata: manifest` 启用。隔离构建选择 `JenkinsBuild_Test` 分支或在入口指定 `metadata: 'manifest'` 时也会启用。启用后，`unity-export.json` 缺失或校验失败会终止构建。仅在未启用清单时，Jenkins 才直接读取导出工程和 `Env.txt`。
 
-![ArrowOut 构建时序图，展示 Jenkins 选择配置、Unity 导出与清单校验、Android 和 iOS 打包及交付流程](Documentation~/ArrowOut-构建时序图.png)
+**iOS 打包**默认使用 `legacy`，由项目配置和脚本决定归档次数与导出顺序。`shared` 使用共享脚本 `build-ios.sh`，从一次归档中导出所需的 IPA。两种方式都生成 Ad Hoc 包，只有 profile 允许且开启 `BUILD_APPSTORE` 时才额外生成 App Store 包。
+
+[查看高清 PNG](Documentation~/Unity-通用构建时序图.png) · [下载可编辑的 SVG 源文件](Documentation~/Unity-通用构建时序图.svg)
+
+![Unity 通用构建时序图，展示 Jenkins 调度、项目回调、UPM 导出与清单校验、Android 和 iOS 打包及交付流程](Documentation~/Unity-通用构建时序图.png)
