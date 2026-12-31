@@ -2,6 +2,8 @@
 
 Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工程。游戏可通过自己的导出入口调用 `ProjectExporter.Export`，传入导出目录、平台文件目录、版本及环境设置回调和资源构建回调。
 
+查看 [ArrowOut 构建时序图](#arrowout-构建时序图)，了解 Jenkins 如何调用导出器、校验导出结果并生成安装包。
+
 ## 导出准备
 
 - `ProjectBuildSettings.Apply` 写入 Unity 版本设置，在入口场景调用项目传入的 `TestManager` 字段更新方法，再保存场景。导出和 Inspector 共用 `BuildEnvironmentFile`，`Env.txt` 第一位是前端、第二位是后台，`0` 为 Sandbox、`1` 为 Prod。关闭版本及环境覆盖时，iOS Build 号仍从命令行写入。
@@ -29,3 +31,13 @@ Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工
 使用私有仓库时，开发机和 Jenkins 节点上运行 Unity 的账号均需具备仓库的读取权限。HTTPS 使用预先配置的 Git 凭据，SSH 使用有权限的密钥。
 
 两阶段实施方案、验收记录和回滚步骤见[计划书](Documentation~/PLAN.md)。
+
+## ArrowOut 构建时序图
+
+图中以 UPM `v0.1.0` 和 [Jenkins 共享库 `9860628`](https://github.com/litao0324/UnityBuildJenkins/tree/98606286df0c6dac9304a4341ef2e5f8a35f67e5) 为例。隔离构建选择 `JenkinsBuild_Test` 分支或显式指定 `metadata: 'manifest'` 时，Jenkins 会校验本次导出的 `unity-export.json`。清单缺失或校验失败会终止构建。只有未启用清单时，Jenkins 才直接读取导出工程和 `Env.txt`。
+
+iOS 默认运行项目的 `AutoBuild.sh`，也可在隔离构建中选择共享脚本 `build-ios.sh`。图中列出了两条路径及不同 profile 的归档和交付行为。
+
+[查看高清 PNG](Documentation~/ArrowOut-构建时序图.png) · [编辑用 SVG 源文件](Documentation~/ArrowOut-构建时序图.svg)
+
+![ArrowOut 构建时序图，展示 Jenkins 选择配置、Unity 导出与清单校验、Android 和 iOS 打包及交付流程](Documentation~/ArrowOut-构建时序图.png)
