@@ -77,5 +77,5 @@ Jenkins 本地验收配置提交 `f2104e55d9f3e1b65b93e33b7a8ba3124c420d2e` 基�
 ### 当前测试入口
 
 - 五个项目的 `JenkinsBuild_Test` 统一使用 Git 发布标签 `v0.1.0`。该版本包含共享构建准备、两位 `Env.txt` 和导出清单。发布及项目升级方式见[仓库说明](../README.md#引用包)。
-- ArrowOut 与 HexaSort 的清单验收在 Jenkins 隔离作业上选择 `origin/JenkinsBuild_Test`。验收记录应包含使用的共享库标签、项目提交、UPM 锁定的提交以及 Jenkins 构建编号。
+- ArrowOut 与 HexaSort 的清单验收需选择已接入导出器的源码，并在隔离入口传入 `metadata: 'manifest'` 或通过项目 YAML 启用清单。选择分支不会自动启用清单。验收记录应包含共享库版本、项目提交、UPM 锁定的提交以及 Jenkins 构建编号。
 - HexaSort 当前测试分支的 iOS 验收仍需要项目提供适用于当前 OxSDK 的 `Assets/StreamingAssets/iOS/ad_sdk_config.json`。Mahjong 的实际 Editor 为 `6000.3.30f1`，需按该版本验证项目依赖解析。Jenkins 节点和第二台开发机的无缓存拉包也需单独留存结果。

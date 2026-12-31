@@ -26,7 +26,9 @@ Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工
 
 游戏仓库在 `Packages/manifest.json` 中通过 Git 标签选定发布版本，例如 `https://github.com/litao0324/UnityBuildUPM.git#v0.1.0`。也可使用相同标签的 SSH URL。
 
-发布新版时更新 `package.json` 的版本并创建对应的新标签。项目升级只需将 URL 后的标签换为目标版本，再由 Unity 刷新 `packages-lock.json`。将清单和锁文件一同提交，锁文件中的 `hash` 记录标签实际解析到的提交。已发布的标签应固定在发布时的提交。
+发布新版时更新 `package.json` 的版本并创建对应的新标签。项目升级只需将 URL 后的标签换为目标版本，再由 Unity 刷新 `packages-lock.json`。将清单和锁文件一同提交，锁文件中的 `hash` 记录标签实际解析到的提交。后续发布应保持已有标签不变。
+
+`v0.1.0` 标签此次从 `42c3ec6` 移至文档更新提交，导出器代码和包版本未变。已有项目的锁文件可能仍指向原提交，核对实际依赖时请查看锁文件中的 `hash`。
 
 使用私有仓库时，开发机和 Jenkins 节点上运行 Unity 的账号均需具备仓库的读取权限。HTTPS 使用预先配置的 Git 凭据，SSH 使用有权限的密钥。
 
@@ -34,7 +36,7 @@ Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工
 
 ## Unity 通用构建时序图
 
-下图适用于通过 [Jenkins 共享库 `9860628`](https://github.com/litao0324/UnityBuildJenkins/tree/98606286df0c6dac9304a4341ef2e5f8a35f67e5) 调用 UPM `v0.1.0` 标准导出入口的项目。每次构建只执行目标平台对应的流程。
+下图适用于通过 [Jenkins 共享库 `1853adf`](https://github.com/litao0324/UnityBuildJenkins/tree/1853adf6765ae3d1906dd13e1a609ccf30bc22d9) 调用 UPM `v0.1.0` 标准导出入口的项目。每次构建只执行目标平台对应的流程。
 
 | 参与方 | 共用流程 | 项目可配置的部分 |
 | --- | --- | --- |
@@ -42,7 +44,7 @@ Unity 2022.3.62f2 的 Editor 包，用于导出 Android Gradle 和 iOS Xcode 工
 | 游戏项目 | 从 `unity.method` 指定的入口调用 `ProjectExporter.Export` | 实现 `applySettings` 和 `buildAssetBundles`，按需传入 `preparePlayer` 并注册平台后处理回调 |
 | UPM | 解析参数、按顺序调用项目回调、切换平台、导出工程并按需写入清单 | 由项目传入目标平台、导出路径和平台文件目录，导出路径须与作业配置一致 |
 
-**导出清单**由项目 YAML 中的 `unity.metadata: manifest` 启用。隔离构建选择 `JenkinsBuild_Test` 分支或在入口指定 `metadata: 'manifest'` 时也会启用。启用后，`unity-export.json` 缺失或校验失败会终止构建。仅在未启用清单时，Jenkins 才直接读取导出工程和 `Env.txt`。
+**导出清单**由 Jenkins 配置控制，分支名只用于选择游戏源码。在项目 YAML 的 `unity` 下设置 `metadata: manifest` 会对正式和隔离构建生效。仅需单独验收时，可在隔离入口传入 `metadata: 'manifest'`。启用后，`unity-export.json` 缺失或校验失败会终止构建。两处均未配置时，Jenkins 直接读取导出工程和 `Env.txt`。
 
 **iOS 打包**默认使用 `legacy`，由项目配置和脚本决定归档次数与导出顺序。`shared` 使用共享脚本 `build-ios.sh`，从一次归档中导出所需的 IPA。两种方式都生成 Ad Hoc 包，只有 profile 允许且开启 `BUILD_APPSTORE` 时才额外生成 App Store 包。
 
